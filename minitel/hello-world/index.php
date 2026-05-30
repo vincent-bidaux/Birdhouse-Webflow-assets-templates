@@ -39,7 +39,7 @@ if (is_readable($vdtFile)) {
 
 // --- Réponse au format MiniPavi ------------------------------------------
 $reponse = [
-    'version'    => '1.0',
+    'version'    => '1.1',
     'content'    => base64_encode($vdt),   // IMPORTANT : Vidéotex encodé en base64
     'context'    => '',
     'echo'       => 'off',

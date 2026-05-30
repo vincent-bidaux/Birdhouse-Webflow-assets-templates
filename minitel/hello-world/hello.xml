@@ -1,26 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Hello World — version "tout en XML" (méthode XMLint, sans programmation).
+  HELLO WORLD — version "tout en XML" (méthode XMLint, sans programmation).
+  Grammaire conforme à XMLint/demo.xml (ludosevilla/minipaviCli).
 
-  /!\ STRUCTURE PROVISOIRE : la grammaire exacte de XMLint doit être recalée sur
-      XMLint/demo.xml et XMLint/XMLint-doc.pdf du dépôt ludosevilla/minipaviCli.
-      Voir ../docs/02-methode-xml.md. Ce fichier est une esquisse fonctionnelle
-      illustrant l'intention, à valider avant mise en production.
-
-  Principe : on héberge ce XML (statique, ex. GitHub Pages) et on le fait
-  interpréter par une instance XMLint (PHP) qui parle le protocole MiniPavi.
+  Héberger ce fichier en statique (GitHub Pages convient), puis le faire exécuter
+  par l'interpréteur public XMLint. URL de service à ouvrir dans l'émulateur :
+  http://www.minipavi.fr/emulminitel/?url=http://www.minipavi.fr/XMLint/?xurl=<URL_DE_CE_XML>
+  Détails : ../docs/02-methode-xml.md
 -->
-<service nom="hello">
-  <page nom="accueil">
-    <!-- Couleurs / positions exprimées simplement ; XMLint génère le Vidéotex. -->
-    <texte ligne="6"  colonne="13" couleur="jaune" taille="double">HELLO</texte>
-    <texte ligne="9"  colonne="13" couleur="cyan"  taille="double">WORLD</texte>
-    <texte ligne="13" colonne="9"  couleur="blanc" clignote="oui">Mon premier site Minitel</texte>
-    <texte ligne="15" colonne="7"  couleur="vert">via MiniPavi - 40x24 caracteres</texte>
-    <texte ligne="23" colonne="4"  couleur="blanc">Tapez ENVOI pour recommencer</texte>
+<service>
+  <!-- Interpréteur à utiliser si le XML est appelé directement -->
+  <interpreteur url="http://www.minipavi.fr/XMLint/?xurl=" />
 
-    <!-- Navigation par touche de fonction -->
-    <touche nom="ENVOI" vers="accueil"/>
-    <touche nom="SOMMAIRE" vers="accueil"/>
+  <!-- Page de démarrage -->
+  <debut nom="accueil" />
+
+  <page nom="accueil">
+    <ecran>
+      <efface />
+
+      <!-- Bande semi-graphique haute -->
+      <position ligne="2" col="11" />
+      <graphique />
+      <couleur texte="bleu" />
+      <repete caractere="?" nombre="20" />
+      <texte />
+
+      <!-- Titre -->
+      <position ligne="6" col="13" />
+      <doublehauteur />
+      <couleur texte="jaune" />
+      <ecrit texte="HELLO" />
+
+      <position ligne="9" col="13" />
+      <doublehauteur />
+      <couleur texte="cyan" />
+      <ecrit texte="WORLD" />
+      <taillenormale />
+
+      <!-- Sous-titres -->
+      <position ligne="13" col="9" />
+      <couleur texte="blanc" />
+      <clignote mode="actif" />
+      <ecrit texte="Mon premier site Minitel" />
+      <clignote mode="inactif" />
+
+      <position ligne="15" col="7" />
+      <couleur texte="vert" />
+      <ecrit texte="via MiniPavi, tout en XML !" />
+
+      <!-- Bande semi-graphique basse -->
+      <position ligne="20" col="11" />
+      <graphique />
+      <couleur texte="magenta" />
+      <repete caractere="?" nombre="20" />
+      <texte />
+
+      <!-- Pied de page -->
+      <position ligne="23" col="1" />
+      <couleur texte="blanc" fond="bleu" />
+      <ecrit texte=" ENVOI pour rafraichir " />
+      <effacefindeligne />
+    </ecran>
+
+    <entree>
+      <zonesaisie ligne="24" col="39" longueur="1" curseur="invisible" />
+      <validation touche="envoi" />
+      <validation touche="repetition" />
+    </entree>
+
+    <action defaut="Tapez ENVOI">
+      <saisie touche="envoi" suivant="accueil" />
+      <saisie touche="repetition" suivant="accueil" />
+    </action>
   </page>
 </service>

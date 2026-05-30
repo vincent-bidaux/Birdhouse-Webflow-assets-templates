@@ -23,6 +23,9 @@
 - **XMLint** (sous-dossier de minipaviCli) : interpréteur **XML** pour créer un service
   **sans programmer**. Fichiers : `index.php`, `XMLfunctions.php`, `demo.xml`,
   `*.vdt`, `XMLint-doc.pdf`.
+  - **Instance publique** : `http://www.minipavi.fr/XMLint/?xurl=<URL_de_ton_XML>`
+    → permet d'héberger juste un XML statique (GitHub Pages) et de le faire exécuter.
+  - Démo en ligne : code d'accès **DEMOXML** depuis l'accueil de MiniPavi.
 - **minipavi-fwk (framework PHP)** : <https://github.com/iAPX/minipavi-fwk> — PHP 8.1+,
   sépare présentation / touches / interaction, support des applis « XMLint ».
 - **SDK Kotlin** : <https://github.com/outadoc/minipavi-kotlin> (Ktor).
