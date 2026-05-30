@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hello World — version "tout en XML" (méthode XMLint, sans programmation).
+
+  /!\ STRUCTURE PROVISOIRE : la grammaire exacte de XMLint doit être recalée sur
+      XMLint/demo.xml et XMLint/XMLint-doc.pdf du dépôt ludosevilla/minipaviCli.
+      Voir ../docs/02-methode-xml.md. Ce fichier est une esquisse fonctionnelle
+      illustrant l'intention, à valider avant mise en production.
+
+  Principe : on héberge ce XML (statique, ex. GitHub Pages) et on le fait
+  interpréter par une instance XMLint (PHP) qui parle le protocole MiniPavi.
+-->
+<service nom="hello">
+  <page nom="accueil">
+    <!-- Couleurs / positions exprimées simplement ; XMLint génère le Vidéotex. -->
+    <texte ligne="6"  colonne="13" couleur="jaune" taille="double">HELLO</texte>
+    <texte ligne="9"  colonne="13" couleur="cyan"  taille="double">WORLD</texte>
+    <texte ligne="13" colonne="9"  couleur="blanc" clignote="oui">Mon premier site Minitel</texte>
+    <texte ligne="15" colonne="7"  couleur="vert">via MiniPavi - 40x24 caracteres</texte>
+    <texte ligne="23" colonne="4"  couleur="blanc">Tapez ENVOI pour recommencer</texte>
+
+    <!-- Navigation par touche de fonction -->
+    <touche nom="ENVOI" vers="accueil"/>
+    <touche nom="SOMMAIRE" vers="accueil"/>
+  </page>
+</service>
